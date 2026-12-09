@@ -1,18 +1,25 @@
-# eco-real-estate-command-center
+# ECO Real Estate Command Center
 
-A typed command-center engine with explicit domain commands, validation, and an execution history.
+A runnable property-operations dashboard for a multi-property rental portfolio. It brings property inventory, active leases, scheduled rent, and maintenance work orders into one validated Go service.
 
-## Domain
-
-This repository implements real-estate operations behavior around properties and inspection records.
-
-## Run
+## Run locally
 
 ```powershell
 go run ./cmd/demo
+go run ./cmd/server
 ```
 
-## Validate
+The demo prints a deterministic JSON portfolio summary. The HTTP service listens on `127.0.0.1:8080` by default; set `HTTP_ADDR` to change the bind address.
+
+| Endpoint | Description |
+| --- | --- |
+| `GET /health` | Service health |
+| `GET /api/dashboard` | Unit occupancy, scheduled rent, and maintenance KPIs |
+| `GET /api/properties` | Property inventory, sorted by ID |
+| `GET /api/leases` | Lease register and status |
+| `GET /api/maintenance` | Work-order register |
+
+## Verify
 
 ```powershell
 gofmt -w .
@@ -21,11 +28,4 @@ go test ./...
 go build ./...
 ```
 
-## Architecture
-
-- Typed domain model
-- Explicit validation and invariants
-- Deterministic core logic
-- Command-line demonstration
-- Unit tests
-- GitHub Actions CI
+See [docs/architecture.md](docs/architecture.md) for domain rules and [the project site](https://simoouahbighalinoa.github.io/eco-real-estate-command-center/) for the overview.
