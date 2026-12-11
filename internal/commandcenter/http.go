@@ -3,6 +3,8 @@ package commandcenter
 import (
 	"encoding/json"
 	"net/http"
+
+	"github.com/simoouahbiGHALINOA/eco-real-estate-command-center/internal/platform"
 )
 
 func NewHandler(portfolio Portfolio) http.Handler {
@@ -51,5 +53,5 @@ func NewHandler(portfolio Portfolio) http.Handler {
 		}
 		writeJSON(w, portfolio.Maintenance)
 	})
-	return mux
+	return platform.Wrap(mux, "eco-real-estate-command-center")
 }
